@@ -13129,6 +13129,8 @@ r4. <a>ear8. <e>eg+r8. <a>ear8.`
     else { const i = Math.max(0, KQ_SAMPLES.findIndex(s => s.mml === draft)); setText(KQ_SAMPLES[i].mml); markSample(i); }
   })();
 })();
+// 一度開けば、次からはネットのない所でも開けるようにする（中身は sw.js）
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 
 </body>
